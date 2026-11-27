@@ -29,6 +29,7 @@ dependencies = [
     "clld>=13.1",
     "clldmpg>=4.5",
     "clld-cognacy-plugin",
+    "pycldf",
     "markdown",
     "unidecode",
     "sqlalchemy",

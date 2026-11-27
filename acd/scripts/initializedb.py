@@ -10,7 +10,7 @@ from clld.db.meta import DBSession
 from clld.db import fts
 from clld.db.models import common
 from clld.lib import bibtex
-from nameparser import HumanName
+import nameparser
 
 from clld_cognacy_plugin.models import Cognate
 
@@ -62,10 +62,10 @@ def main(args):
         description=args.cldf.properties.get('dc:bibliographicCitation'),
     )
     for i, name in enumerate(['Robert Blust', 'Stephen Trussel', 'Alexander D. Smith', 'Robert Forkel']):
-        common.Editor(
+        DBSession.add(common.Editor(
             dataset=ds,
             ord=i,
-            contributor=common.Contributor(id=slug(HumanName(name).last), name=name)
+            contributor=common.Contributor(id=slug(nameparser.parse(name).family), name=name))
         )
 
     #  4. "Category"
